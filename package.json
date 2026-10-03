@@ -1,0 +1,15 @@
+{
+  "name": "you-go-ill-wait-reference-archive",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An independent, sourced companion to sewerperson's you go, ill wait.",
+  "scripts": {
+    "dev": "node serve.mjs",
+    "start": "node serve.mjs",
+    "test": "node --test archive.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.58.2"
+  }
+}
