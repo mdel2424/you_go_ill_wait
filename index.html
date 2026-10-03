@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#202735">
+  <meta name="theme-color" content="#161c28">
+  <meta name="color-scheme" content="dark">
   <meta name="description" content="A tiny fansite for the films, stories and strange things inside sewerperson’s you go, ill wait. Explore all 14 songs.">
   <title>you go, i’ll wait :: a little house on the web</title>
   <link rel="stylesheet" href="./styles.css">
@@ -24,7 +25,7 @@
           <p class="site-kicker">a sewerperson fan site / est. 2026</p>
           <h1>you go, i’ll wait<span class="title-star" aria-hidden="true"> *</span></h1>
           <p>14 songs. a few ghosts. too many open tabs.</p>
-          <p class="welcome-note">a little guide to the films, stories &amp; strange things inside the record. click a song. see what’s hiding.</p>
+          <p class="welcome-note">films, stories &amp; strange things inside the record. open a song for its references and themes.</p>
         </div>
         <a class="album-cover" href="https://soundcloud.com/sewerperson/sets/you-go-ill-wait" target="_blank" rel="noopener noreferrer">
           <img src="https://i.scdn.co/image/ab67616d0000b2735620b16fcf87db3728cdcbd0" width="90" height="90" alt="Album cover: bare branches and a rooftop beneath a grainy winter sky.">
@@ -34,7 +35,6 @@
       <nav aria-label="Main navigation">
         <a href="#archive">songs</a><span aria-hidden="true">/</span>
         <a href="#connections">rabbit holes</a><span aria-hidden="true">/</span>
-        <button id="notebook-open" class="link-button">notebook [<span id="pin-count">00</span>]</button><span aria-hidden="true">/</span>
         <a href="#notes">about</a>
       </nav>
     </header>
@@ -61,14 +61,14 @@
             <button data-filter="cinema" aria-pressed="false">screen</button>
             <button data-filter="other" aria-pressed="false">other worlds</button>
             <button data-filter="direct" aria-pressed="false">direct</button>
-            <button data-filter="open" aria-pressed="false">open leads</button>
+            <button data-filter="open" aria-pressed="false" title="Songs with possible connections or no identified reference">unresolved</button>
           </div>
           <span id="result-count" aria-live="polite">14 files</span>
         </div>
         <p class="house-note" id="house-note" hidden>every little window opens a song.</p>
         <div id="track-grid" class="track-grid"></div>
         <div class="empty-state" id="empty-state" hidden><p>nothing down this street.</p><button class="link-button" id="reset-search">show all the songs</button></div>
-        <p class="archive-footnote">★ direct match &nbsp; ◇ likely &nbsp; ? open lead &nbsp; · themes<br><span>click a file for the clues, sources &amp; uncertainties.</span></p>
+        <p class="archive-footnote">★ direct match &nbsp; ◇ likely &nbsp; ? possible connection &nbsp; · themes only<br><span>references first. themes next. possible connections and sources fold open.</span></p>
       </section>
 
       <section class="connections" id="connections" aria-labelledby="connections-heading">
@@ -83,23 +83,23 @@
           <div class="evidence-guide">
             <details><summary>★ direct reference</summary><p>A named work or character, distinctive wording, or transcribed sample dialogue matched to its source. Samples were identified through cited transcripts; the audio was not independently auditioned.</p></details>
             <details><summary>◇ highly likely</summary><p>Several specific details line up. The connection is persuasive, but an artist confirmation has not been found.</p></details>
-            <details><summary>? open lead / thematic reading</summary><p>A comparison or reading to investigate. A shared title or mood alone does not establish an influence.</p></details>
+            <details><summary>? possible connection / thematic reading</summary><p>A comparison or reading to investigate. A shared title or mood alone does not establish an influence.</p></details>
             <details><summary>from the artist</summary><p>The official album note is “the cold creeps in .” Accessible official uploads, descriptions, social results and community leads did not yield an attributable public statement confirming individual inspirations. Private Discord comments and expired stories remain outside this audit.</p></details>
           </div>
-          <p><a href="./research.md" target="_blank">read the complete research ledger ↗</a></p>
+          <p><a href="./research.md" target="_blank" rel="noopener noreferrer">read the complete research ledger ↗</a></p>
           <p class="audit-date">last research check: 03 oct 2026</p>
         </div>
       </details>
     </main>
 
     <footer class="site-footer">
-      <div class="footer-links"><button id="sources-open" class="link-button">source cabinet</button><span aria-hidden="true">/</span><button id="weather-toggle" class="link-button" aria-pressed="false"><span aria-hidden="true">*</span> snow: off</button></div>
+      <div class="footer-links"><button id="sources-open" class="link-button">source cabinet</button><span aria-hidden="true">/</span><button id="weather-toggle" class="link-button" aria-pressed="true"><span aria-hidden="true">*</span> snow: on</button></div>
       <div class="room-ring" aria-label="The room ring"><button class="link-button" data-open="house-of-moss">← front door</button><span>[ the room ring ]</span><button class="link-button" data-open="outback-outro">back door →</button></div>
       <div class="footer-bottom">
         <div class="web-badges" aria-label="Fansite badges"><span><b>moss</b> inside</span><span>best at<br><b>midnight</b></span></div>
         <button id="secret-door" class="link-button" aria-label="Look beneath the doormat">check under the doormat</button>
       </div>
-      <p class="credits">music &amp; album art belong to their creators. notes stay in your browser.<br>made for wandering. leave a light on.</p>
+      <p class="credits">music &amp; album art belong to their creators.<br>visited songs &amp; your snow setting stay in this browser.<br>made for wandering. leave a light on.</p>
     </footer>
   </div>
 
@@ -109,4 +109,3 @@
   <noscript><p class="noscript-note">JavaScript opens the song files. You can also <a href="./research.md">read the research here</a>.</p></noscript>
 </body>
 </html>
-

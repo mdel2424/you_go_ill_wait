@@ -3,11 +3,12 @@
   const archive = window.ARCHIVE;
   const tracks = archive.tracks;
   const lookup = new Map(tracks.map(track => [track.id, track]));
-  const references = new Map(tracks.flatMap(track => track.references.map(ref => [ref.id, { track, ref }])));
-  const confidenceNames = { direct: "direct reference", strong: "highly likely", open: "open lead", theme: "thematic reading" };
+  const confidenceNames = { direct: "direct reference", strong: "highly likely", open: "possible connection", theme: "thematic reading" };
   const kindNames = { film: "FILM", television: "TELEVISION / ANIMATION", documentary: "DOCUMENTARY", literature: "LITERATURE", music: "MUSIC", games: "GAMES", ideas: "IDEAS / SYMBOLS" };
-  const storageKey = "sewerperson.house-of-references.v1";
+  const storageKey = "sewerperson.house-of-references.v2";
+  const legacyStorageKey = "sewerperson.house-of-references.v1";
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reducedMotion = motionPreference.matches;
   const escape = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
   const normalize = value => String(value).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[_’'-]+/g, " ").replace(/\s+/g, " ").trim();
   const rank = { direct: 0, strong: 1, open: 2, theme: 3 };
@@ -24,23 +25,23 @@
     return textMatch && filterMatch;
   };
   const state = { query: "", filter: "all", view: "grid", current: null, lastFocus: null, route: null };
-  let saved = { pins: [], visited: [], note: "", snow: false };
-  let storageAvailable = true;
+  const saved = { visited: [], snow: true };
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey) || "null");
-    if (stored && typeof stored === "object") {
-      saved = {
-        pins: Array.isArray(stored.pins) ? [...new Set(stored.pins)].filter(id => references.has(id)) : [],
-        visited: Array.isArray(stored.visited) ? [...new Set(stored.visited)].filter(id => lookup.has(id)) : [],
-        note: typeof stored.note === "string" ? stored.note.slice(0, 20000) : "",
-        snow: typeof stored.snow === "boolean" ? stored.snow : false
-      };
+    // Carry over explored songs; this version starts with snow enabled.
+    const previous = stored || JSON.parse(localStorage.getItem(legacyStorageKey) || "null");
+    if (previous && typeof previous === "object") {
+      saved.visited = Array.isArray(previous.visited)
+        ? [...new Set(previous.visited)].filter(id => lookup.has(id))
+        : [];
     }
-  } catch { storageAvailable = false; }
+    if (stored && typeof stored.snow === "boolean") saved.snow = stored.snow;
+  } catch { /* Preferences remain usable when browser storage is unavailable. */ }
   const persist = () => {
     try { localStorage.setItem(storageKey, JSON.stringify(saved)); }
-    catch { storageAvailable = false; }
+    catch { /* Keep the current visit usable without persistent storage. */ }
   };
+  persist();
   let toastTimer;
   const toast = message => {
     const element = document.querySelector("#toast");
@@ -266,7 +267,6 @@
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">' + pixels + '</svg>';
   }
   function updateCounters() {
-    document.querySelector("#pin-count").textContent = number(saved.pins.length);
     document.querySelector("#visited-count").textContent = number(saved.visited.length);
   }
   function renderTracks() {
@@ -274,7 +274,7 @@
     const grid = document.querySelector("#track-grid");
     grid.classList.toggle("house-mode", state.view === "house");
     document.querySelector("#house-note").hidden = state.view !== "house";
-    const shortNames = { direct: "★ direct", strong: "◇ likely", open: "? open", theme: "· themes" };
+    const shortNames = { direct: "★ direct", strong: "◇ likely", open: "? possible", theme: "· themes" };
     grid.innerHTML = visible.map(track => {
       const visited = saved.visited.includes(track.id);
       const confidence = bestConfidence(track);
@@ -288,7 +288,42 @@
     document.querySelector("#thread-grid").innerHTML = archive.threads.map(thread => '<details class="thread-card" data-thread="' + thread.id + '"><summary>' + escape(thread.title) + '</summary><p>' + escape(thread.description) + '</p><div class="thread-tracks">' + thread.tracks.map(id => '<button data-open="' + id + '" data-route="' + thread.id + '">' + number(lookup.get(id).number) + ' ' + escape(lookup.get(id).title) + '</button>').join("") + '</div></details>').join("");
   }
   function renderReference(ref) {
-    return '<article class="reference-card" id="clue-' + ref.id + '"><div class="reference-head"><div><span class="reference-type">' + kindNames[ref.kind] + ' / ' + escape(ref.year) + '</span><h3>' + escape(ref.title) + '</h3></div><button class="pin-button' + (saved.pins.includes(ref.id) ? " pinned" : "") + '" data-pin="' + ref.id + '" aria-pressed="' + saved.pins.includes(ref.id) + '">' + (saved.pins.includes(ref.id) ? "✓ pinned" : "+ pin clue") + '</button></div><div class="ref-body">' + badge(ref.confidence) + '<p class="reference-mechanism">' + escape(ref.mechanism) + '</p>' + (ref.anchor ? '<blockquote class="clue-anchor">“' + escape(ref.anchor) + '”</blockquote>' : "") + '<p>' + escape(ref.evidence) + '</p><p class="reason"><b>Why follow it:</b> ' + escape(ref.meaning) + '</p><p class="limit"><b>Evidence limit:</b> ' + escape(ref.limit) + '</p><div class="source-links">' + sourceLinks(ref.sources) + '</div></div></article>';
+    return `<article class="reference-card" id="clue-${escape(ref.id)}">
+      <div class="reference-head">
+        <span class="reference-type">${kindNames[ref.kind]} / ${escape(ref.year)}</span>
+        <h4>${escape(ref.title)}</h4>
+        ${badge(ref.confidence)}
+      </div>
+      <div class="ref-body">
+        <p><b>The clue:</b> ${escape(ref.evidence)}</p>
+        <p class="reason"><b>What it adds:</b> ${escape(ref.meaning)}</p>
+        <details class="evidence-details">
+          <summary>evidence &amp; sources</summary>
+          <p class="reference-mechanism">${escape(ref.mechanism)}</p>
+          ${ref.anchor ? '<blockquote class="clue-anchor">“' + escape(ref.anchor) + '”</blockquote>' : ""}
+          <p class="limit"><b>What’s uncertain:</b> ${escape(ref.limit)}</p>
+          <div class="source-links">${sourceLinks(ref.sources)}</div>
+        </details>
+      </div>
+    </article>`;
+  }
+  function renderTrackResearch(track) {
+    const matched = track.references.filter(ref => ref.confidence !== "open");
+    const possible = track.references.filter(ref => ref.confidence === "open");
+    return `<section class="track-section" aria-labelledby="references-heading">
+        <h3 class="case-label" id="references-heading">references in the song</h3>
+        ${matched.length ? matched.map(renderReference).join("") : '<p class="no-match">No specific external work has been identified. The themes below follow the song’s own imagery.</p>'}
+      </section>
+      <section class="track-section" aria-labelledby="themes-heading">
+        <h3 class="case-label" id="themes-heading">themes <span>/ a reading of the lyrics</span></h3>
+        ${track.themes.map(theme => '<div class="theme-block"><h4>' + escape(theme.title) + '</h4><p>' + escape(theme.text) + '</p></div>').join("")}
+      </section>
+      ${possible.length ? '<details class="possible-connections"><summary>possible connections (' + possible.length + ')</summary><p class="fold-note">Comparisons to explore. These are unconfirmed influences.</p>' + possible.map(renderReference).join("") + '</details>' : ""}
+      <details class="research-notes">
+        <summary>song sources &amp; research notes</summary>
+        ${track.sampleNote ? '<p class="fold-note">' + escape(track.sampleNote) + '</p>' : ""}
+        <div class="source-links">${sourceLinks(track.sources)}</div>
+      </details>`;
   }
   const dossier = document.querySelector("#dossier");
   const cabinet = document.querySelector("#cabinet");
@@ -326,8 +361,38 @@
     const index = order.indexOf(id);
     const previous = order[index - 1];
     const next = order[index + 1];
-    document.querySelector("#dossier-content").innerHTML =
-      '<div class="dialog-chrome"><span>you_go_ill_wait / FILE_' + number(track.number) + '.TXT</span><span>' + (journey ? "THREAD: " + escape(journey.title.toUpperCase()) : track.number + " OF 14") + '</span><button class="close-dialog" data-close="dossier" aria-label="Close track file">×</button></div><div class="dossier-layout"><aside class="dossier-aside"><div class="dossier-art">' + artwork(track.art) + '</div><div class="dossier-heading"><p class="eyebrow">' + escape(track.room.toUpperCase()) + '</p><h2 id="dossier-title">' + escape(track.title) + '</h2><div class="track-metadata"><span>' + number(track.number) + ' / ' + track.duration + '</span><span>PROD. ' + escape(track.producer.toUpperCase()) + '</span></div><div class="motif-tags">' + track.motifs.map(motif => '<span>' + escape(motif) + '</span>').join("") + '</div></div><div class="dossier-actions"><button class="listen-button" data-listen="' + id + '">▷ listen while you explore</button><a class="listen-link" href="' + escape(archive.sources[track.sources[0]].url) + '" target="_blank" rel="noopener noreferrer">open the artist’s upload ↗</a><button class="share-button" data-share="' + id + '">copy this room’s link ↗</button></div></aside><div class="dossier-main"><p class="spoiler-label">OPEN FILE / FILM & STORY SPOILERS BELOW</p><p class="dossier-summary">' + escape(track.summary) + '</p><div id="sample-player"></div><h3 class="case-label">' + (track.references.length ? "FOLLOW THE CLUES / " + number(track.references.length) : "THEMATIC FILE / NO SPECIFIC SOURCE ESTABLISHED") + '</h3>' + track.references.map(renderReference).join("") + '<h3 class="case-label">WHAT THE ROOM HOLDS / CRITICAL READINGS</h3>' + track.themes.map(theme => '<div class="theme-block"><h3>' + escape(theme.title) + '</h3><p>' + escape(theme.text) + '</p></div>').join("") + '<div class="source-links">' + sourceLinks(track.sources) + '</div>' + (track.sampleNote ? '<div class="theme-block"><h3>Unresolved / transcription notes</h3><p>' + escape(track.sampleNote) + '</p></div>' : "") + '<div class="dossier-neighbors"><button data-next="' + (previous || "") + '"' + (previous ? "" : " disabled") + '>← ' + (previous ? escape(lookup.get(previous).title) : "first room") + '</button><button data-next="' + (next || "") + '"' + (next ? "" : " disabled") + '>' + (next ? escape(lookup.get(next).title) : "last room") + ' →</button></div></div></div>';
+    document.querySelector("#dossier-content").innerHTML = `
+      <div class="dialog-chrome">
+        <span>you_go_ill_wait / FILE_${number(track.number)}.TXT</span>
+        <span>${journey ? "TRAIL: " + escape(journey.title.toUpperCase()) : track.number + " OF 14"}</span>
+        <button class="close-dialog" data-close="dossier" aria-label="Close track file">×</button>
+      </div>
+      <div class="dossier-layout">
+        <aside class="dossier-aside">
+          <div class="dossier-art">${artwork(track.art)}</div>
+          <div class="dossier-heading">
+            <p class="eyebrow">${escape(track.room.toUpperCase())}</p>
+            <h2 id="dossier-title">${escape(track.title)}</h2>
+            <div class="track-metadata"><span>${number(track.number)} / ${track.duration}</span><span>PROD. ${escape(track.producer.toUpperCase())}</span></div>
+            <div class="motif-tags">${track.motifs.map(motif => '<span>' + escape(motif) + '</span>').join("")}</div>
+          </div>
+          <div class="dossier-actions">
+            <button class="listen-button" data-listen="${id}">▷ listen</button>
+            <a class="listen-link" href="${escape(archive.sources[track.sources[0]].url)}" target="_blank" rel="noopener noreferrer">artist’s upload &amp; lyrics ↗</a>
+            <button class="share-button" data-share="${id}">copy song link ↗</button>
+          </div>
+        </aside>
+        <div class="dossier-main">
+          <p class="spoiler-label">film &amp; story spoilers below</p>
+          <p class="dossier-summary">${escape(track.summary)}</p>
+          <div id="sample-player"></div>
+          ${renderTrackResearch(track)}
+          <div class="dossier-neighbors">
+            <button data-next="${previous || ""}"${previous ? "" : " disabled"}>← ${previous ? escape(lookup.get(previous).title) : "first song"}</button>
+            <button data-next="${next || ""}"${next ? "" : " disabled"}>${next ? escape(lookup.get(next).title) : "last song"} →</button>
+          </div>
+        </div>
+      </div>`;
     if (!dossier.open) dossier.showModal();
     dossier.scrollTop = 0;
     document.body.classList.add("modal-open");
@@ -339,12 +404,7 @@
     rememberFocus();
     if (dossier.open) dossier.close();
     let body = "";
-    if (kind === "notebook") {
-      body = '<h2 id="cabinet-title">Things you brought back.</h2><p class="cabinet-intro">Pin a reference inside any song file. Your clues and notes stay in this browser.</p><div class="notebook-items">' + (saved.pins.length ? saved.pins.map(id => {
-        const { track, ref } = references.get(id);
-        return '<div class="notebook-item"><button data-open="' + track.id + '"><small>' + number(track.number) + ' / ' + escape(track.title) + ' / ' + confidenceNames[ref.confidence] + '</small><b>' + escape(ref.title) + '</b></button><button class="unpin" data-unpin="' + id + '" aria-label="Unpin ' + escape(ref.title) + '">remove</button></div>';
-      }).join("") : '<p class="empty-notebook">Nothing pinned yet. Open a track and choose “pin clue” to keep a reference here.</p>') + '</div><label class="notebook-label" for="personal-note">YOUR MARGIN NOTES</label><textarea id="personal-note" maxlength="20000" placeholder="a connection, a memory, a film to watch…">' + escape(saved.note) + '</textarea><div class="notebook-actions"><button class="cabinet-action" id="export-notebook">↓ save notebook as text</button><span class="storage-note">' + (storageAvailable ? "Saved automatically on this device. No account, no uploads." : "Browser storage is unavailable. These notes last for this visit; export them to keep a copy.") + '</span></div>';
-    } else if (kind === "sources") {
+    if (kind === "sources") {
       const groups = [
         ["artist", "01 / FROM THE ARTIST"],
         ["primary", "02 / ORIGINAL WORKS & OFFICIAL CONTEXT"],
@@ -364,40 +424,11 @@
     cabinet.querySelector(".close-dialog").focus({ preventScroll: true });
     cabinet.dataset.kind = kind;
   }
-  function togglePin(id) {
-    if (!references.has(id)) return;
-    const pinned = saved.pins.includes(id);
-    saved.pins = pinned ? saved.pins.filter(item => item !== id) : [...saved.pins, id];
-    persist();
-    updateCounters();
-    document.querySelectorAll("[data-pin]").forEach(button => {
-      if (button.dataset.pin === id) {
-        button.classList.toggle("pinned", !pinned);
-        button.setAttribute("aria-pressed", String(!pinned));
-        button.textContent = pinned ? "+ pin clue" : "✓ pinned";
-      }
-    });
-    toast(pinned ? "Clue returned to its file." : "Clue tucked into your notebook.");
-  }
-  function exportNotebook() {
-    const lines = ["THE HOUSE OF REFERENCES", "you go, ill wait — sewerperson", "Research checked " + archive.researchDate, "", "PINNED CLUES", ""];
-    saved.pins.forEach(id => {
-      const { track, ref } = references.get(id);
-      lines.push(number(track.number) + ". " + track.title + " → " + ref.title, "Evidence: " + confidenceNames[ref.confidence], ref.evidence, "Limit: " + ref.limit, ...ref.sources.map(source => archive.sources[source].title + ": " + archive.sources[source].url), "");
-    });
-    lines.push("MARGIN NOTES", "", saved.note || "(No notes yet.)");
-    const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "you-go-ill-wait-notebook.txt";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    toast("Your notebook is ready to keep.");
-  }
   function renderWeatherControl() {
     const button = document.querySelector("#weather-toggle");
-    const active = saved.snow && !motionPreference.matches;
+    const active = saved.snow && !reducedMotion;
+    button.disabled = reducedMotion;
+    button.title = reducedMotion ? "Snow is paused by your reduced-motion setting." : "Toggle falling snow";
     button.setAttribute("aria-pressed", String(active));
     button.innerHTML = '<span aria-hidden="true">✳</span> snow: ' + (active ? "on" : "off");
     canvas.hidden = !active;
@@ -422,11 +453,6 @@
     if (button.dataset.open) return openTrack(button.dataset.open, button.dataset.route || null);
     if (button.dataset.close) return document.getElementById(button.dataset.close).close();
     if (button.dataset.next) return openTrack(button.dataset.next, state.route);
-    if (button.dataset.pin) return togglePin(button.dataset.pin);
-    if (button.dataset.unpin) {
-      togglePin(button.dataset.unpin);
-      return openCabinet("notebook");
-    }
     if (button.dataset.listen) {
       const track = lookup.get(button.dataset.listen);
       const url = archive.sources[track.sources[0]].url.replace("https://m.soundcloud.com/", "https://soundcloud.com/");
@@ -434,7 +460,7 @@
       holder.innerHTML = '<div class="sample-player"><iframe title="SoundCloud player: ' + escape(track.title) + '" allow="autoplay" loading="lazy" src="https://w.soundcloud.com/player/?url=' + encodeURIComponent(url) + '&color=%23586c43&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false"></iframe><p class="player-note">Official SoundCloud embed. Press play to start; the provider may require sign-in.</p></div>';
       button.disabled = true;
       button.textContent = "player opened ↓";
-      holder.scrollIntoView({ block: "nearest", behavior: motionPreference.matches ? "auto" : "smooth" });
+      holder.scrollIntoView({ block: "nearest", behavior: reducedMotion ? "auto" : "smooth" });
       return;
     }
     if (button.dataset.share) {
@@ -464,10 +490,8 @@
         });
         renderTracks();
         break;
-      case "notebook-open": openCabinet("notebook"); break;
       case "sources-open": openCabinet("sources"); break;
       case "secret-door": openCabinet("secret"); break;
-      case "export-notebook": exportNotebook(); break;
       case "weather-toggle":
         saved.snow = !saved.snow;
         persist();
@@ -491,12 +515,6 @@
     state.query = event.target.value;
     renderTracks();
   });
-  document.addEventListener("input", event => {
-    if (event.target.id === "personal-note") {
-      saved.note = event.target.value;
-      persist();
-    }
-  });
   [dossier, cabinet].forEach(dialog => {
     dialog.addEventListener("click", event => {
       if (event.target !== dialog) return;
@@ -513,11 +531,11 @@
     });
   });
   document.addEventListener("keydown", event => {
-    const typing = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName);
+    const typing = ["INPUT", "SELECT"].includes(document.activeElement.tagName);
     if (event.key === "/" && !typing && !dossier.open && !cabinet.open) {
       event.preventDefault();
       document.querySelector("#archive-search").focus();
-      document.querySelector("#archive").scrollIntoView({ block: "start", behavior: motionPreference.matches ? "auto" : "smooth" });
+      document.querySelector("#archive").scrollIntoView({ block: "start", behavior: reducedMotion ? "auto" : "smooth" });
     }
     if (!typing && dossier.open && (event.key === "ArrowRight" || event.key === "ArrowLeft")) {
       const journey = state.route ? archive.threads.find(thread => thread.id === state.route).tracks : tracks.map(track => track.id);
@@ -535,7 +553,10 @@
     else if (dossier.open) dossier.close();
   }
   window.addEventListener("hashchange", syncHash);
-  motionPreference.addEventListener("change", renderWeatherControl);
+  motionPreference.addEventListener("change", event => {
+    reducedMotion = event.matches;
+    renderWeatherControl();
+  });
 
   const canvas = document.querySelector("#weather");
   const context = canvas.getContext("2d");
@@ -555,7 +576,7 @@
   let snowFrame = null;
   function snow(time) {
     snowFrame = null;
-    if (!saved.snow || motionPreference.matches || document.hidden) return;
+    if (!saved.snow || reducedMotion || document.hidden) return;
     if (time - lastFrame > 45) {
       const delta = Math.min(time - lastFrame, 100);
       lastFrame = time;
@@ -579,4 +600,3 @@
   document.addEventListener("visibilitychange", renderWeatherControl);
   syncHash();
 })();
-

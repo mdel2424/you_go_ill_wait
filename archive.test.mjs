@@ -12,7 +12,7 @@ const archive = context.window.ARCHIVE;
 test("every album track has unique, complete, attributable research", () => {
   assert.equal(archive.tracks.length, 14);
   assert.equal(new Set(archive.tracks.map(track => track.id)).size, 14);
-  assert.equal(new Set(archive.tracks.flatMap(track => track.references.map(ref => ref.id))).size, 20);
+  assert.equal(new Set(archive.tracks.flatMap(track => track.references.map(ref => ref.id))).size, 19);
   const ids = new Set(archive.tracks.map(track => track.id));
   for (const [index, track] of archive.tracks.entries()) {
     assert.equal(track.number, index + 1);
@@ -52,7 +52,7 @@ test("local server serves only intended public files", async () => {
   } finally { await new Promise(resolve => server.close(resolve)); }
 });
 
-test("desktop discovery, links, filters, notebook, keyboard and mobile layout work", { timeout: 120000 }, async t => {
+test("desktop discovery, organized research, snow, keyboard and mobile layout work", { timeout: 120000 }, async t => {
   const server = createArchiveServer();
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
   const base = "http://127.0.0.1:" + server.address().port;
@@ -68,6 +68,9 @@ test("desktop discovery, links, filters, notebook, keyboard and mobile layout wo
     await page.goto(base, { waitUntil: "domcontentloaded" });
     await page.waitForSelector(".track-card");
     assert.equal(await page.locator(".track-card").count(), 14);
+    assert.equal(await page.locator("#weather-toggle").getAttribute("aria-pressed"), "true");
+    assert.equal(await page.locator("#weather").isVisible(), true);
+    assert.equal(await page.locator("#notebook-open, [data-pin], #personal-note").count(), 0);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
 
     await t.test("search understands title punctuation and reference titles", async () => {
@@ -100,6 +103,11 @@ test("desktop discovery, links, filters, notebook, keyboard and mobile layout wo
         await page.locator('.track-card [data-open="' + track.id + '"]').click();
         assert.equal(await page.locator("#dossier-title").innerText(), track.title);
         assert.equal(await page.locator("#dossier .reference-card").count(), track.references.length);
+        assert.equal(await page.locator(".track-section .reference-card").count(), track.references.filter(ref => ref.confidence !== "open").length);
+        assert.equal(await page.locator(".possible-connections .reference-card").count(), track.references.filter(ref => ref.confidence === "open").length);
+        assert.equal(await page.locator("#dossier details[open]").count(), 0);
+        assert.match(await page.locator(".case-label").first().innerText(), /references in the song/);
+        assert.match(await page.locator(".case-label").nth(1).innerText(), /themes/);
         assert.ok(await page.locator("#dossier .source-links a").count() >= 1);
         assert.equal(await page.locator('#dossier a[target="_blank"]').evaluateAll(links => links.every(link => link.rel.includes("noopener"))), true);
         await page.keyboard.press("Escape");
@@ -108,28 +116,46 @@ test("desktop discovery, links, filters, notebook, keyboard and mobile layout wo
       assert.equal(await page.locator("#visited-count").innerText(), "14");
     });
 
-    await t.test("pins and notes persist, exported notebook downloads", async () => {
+    await t.test("evidence, comparisons and research notes open independently", async () => {
       await page.locator('.track-card [data-open="dixon-steele"]').click();
-      await page.locator('[data-pin="lonely-place"]').click();
-      assert.equal(await page.locator("#pin-count").innerText(), "01");
+      const evidence = page.locator(".track-section .evidence-details").first();
+      assert.equal(await evidence.locator(".source-links a").first().isVisible(), false);
+      await evidence.locator("summary").click();
+      assert.equal(await evidence.locator(".source-links a").first().isVisible(), true);
+      const possible = page.locator(".possible-connections");
+      assert.equal(await possible.locator(".reference-card").first().isVisible(), false);
+      await possible.locator(":scope > summary").click();
+      assert.equal(await possible.locator(".reference-card").first().isVisible(), true);
+      assert.match(await possible.innerText(), /Peaky Blinders/);
+      assert.equal(await page.locator(".research-notes").evaluate(el => el.open), false);
       await page.keyboard.press("Escape");
-      await page.locator("#notebook-open").click();
-      assert.match(await page.locator(".notebook-items").innerText(), /In a Lonely Place/);
-      await page.locator('.notebook-item [data-open="dixon-steele"]').click();
+      await page.locator('.track-card [data-open="pigeon-hole"]').click();
+      await page.locator(".research-notes > summary").click();
+      assert.match(await page.locator(".research-notes").innerText(), /26 counts the narrator’s friends killed/);
       await page.keyboard.press("Escape");
-      await page.waitForFunction(() => document.activeElement?.id === "notebook-open");
-      await page.locator("#notebook-open").click();
-      await page.locator("#personal-note").fill("Watch the parlor scenes. <script>still plain text</script>");
-      const [download] = await Promise.all([page.waitForEvent("download"), page.locator("#export-notebook").click()]);
-      assert.equal(download.suggestedFilename(), "you-go-ill-wait-notebook.txt");
-      await page.keyboard.press("Escape");
+      await page.waitForFunction(() => location.hash === "#archive");
+    });
+
+    await t.test("snow starts on, preserves visited songs and remembers explicit settings", async () => {
+      const legacy = { visited: ["what-if", "what-if", "missing-track"], pins: ["lonely-place"], note: "Earlier private notes", snow: false };
+      await page.evaluate(value => {
+        localStorage.removeItem("sewerperson.house-of-references.v2");
+        localStorage.setItem("sewerperson.house-of-references.v1", JSON.stringify(value));
+      }, legacy);
+      await page.goto(base, { waitUntil: "domcontentloaded" });
+      assert.equal(await page.locator("#weather-toggle").getAttribute("aria-pressed"), "true");
+      assert.equal(await page.locator("#visited-count").innerText(), "01");
+      const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("sewerperson.house-of-references.v2")));
+      assert.deepEqual(stored, { visited: ["what-if"], snow: true });
+      assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem("sewerperson.house-of-references.v1"))), legacy);
+      await page.locator("#weather-toggle").click();
+      assert.equal(await page.locator("#weather").isVisible(), false);
       await page.reload({ waitUntil: "domcontentloaded" });
-      assert.equal(await page.locator("#pin-count").innerText(), "01");
-      await page.locator("#notebook-open").click();
-      assert.match(await page.locator("#personal-note").inputValue(), /<script>still plain text/);
-      await page.locator('[data-unpin="lonely-place"]').click();
-      assert.equal(await page.locator(".notebook-item").count(), 0);
-      await page.keyboard.press("Escape");
+      assert.equal(await page.locator("#weather-toggle").getAttribute("aria-pressed"), "false");
+      assert.equal(await page.locator("#visited-count").innerText(), "01");
+      await page.locator("#weather-toggle").click();
+      await page.reload({ waitUntil: "domcontentloaded" });
+      assert.equal(await page.locator("#weather-toggle").getAttribute("aria-pressed"), "true");
     });
 
     await t.test("source cabinet, deep links, trails and original Easter egg work", async () => {
@@ -181,6 +207,11 @@ test("desktop discovery, links, filters, notebook, keyboard and mobile layout wo
       await page.waitForFunction(() => document.querySelector("#weather-toggle").getAttribute("aria-pressed") === "false", null, { timeout: 5000 });
       assert.equal(await page.locator("#weather-toggle").getAttribute("aria-pressed"), "false");
       assert.equal(await page.locator("#weather").isVisible(), false);
+      assert.equal(await page.locator("#weather-toggle").isDisabled(), true);
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.waitForFunction(() => document.querySelector("#weather-toggle").getAttribute("aria-pressed") === "true");
+      assert.equal(await page.locator("#weather").isVisible(), true);
+      await page.emulateMedia({ reducedMotion: "reduce" });
     });
 
     await t.test("direct file opening and click-to-load music work", async () => {
@@ -224,4 +255,3 @@ test("desktop discovery, links, filters, notebook, keyboard and mobile layout wo
     await new Promise(resolve => server.close(resolve));
   }
 });
-

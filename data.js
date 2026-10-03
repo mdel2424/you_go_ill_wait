@@ -1,5 +1,5 @@
 window.ARCHIVE = {
-  "version": 1,
+  "version": 2,
   "researchDate": "2026-10-03",
   "album": {
     "title": "you go, ill wait",
@@ -80,7 +80,7 @@ window.ARCHIVE = {
       "title": "pigeon hole — artist-posted lyrics",
       "url": "https://soundcloud.com/sewerperson/pigeon-hole-yunnygoldz",
       "type": "artist",
-      "note": "Primary lyric text; visible listener interpretations are not artist confirmation."
+      "note": "Artist-posted text identifies 26 as the narrator’s count of friends killed. An age-based interpretation in the comments is a listener’s speculation."
     },
     "sc10": {
       "title": "technoanimism — artist-posted lyrics",
@@ -351,6 +351,12 @@ window.ARCHIVE = {
       "url": "https://www.007.com/focus-week-oddjob/",
       "type": "primary",
       "note": "Official Goldfinger character profile documents Oddjob's manservant role and steel-rimmed weaponized hat."
+    },
+    "excella": {
+      "title": "Capcom — Excella Gionne / the Uroboros project",
+      "url": "https://game.capcom.com/residentevil/en/exfile-2-11.html",
+      "type": "primary",
+      "note": "Official Resident Evil 5 character file connects genetic engineering, the Uroboros project and Wesker’s plan for a new world. Checked through the indexed text; direct automated retrieval returned 403."
     }
   },
   "tracks": [
@@ -447,26 +453,12 @@ window.ARCHIVE = {
           "year": "1962",
           "kind": "film",
           "confidence": "direct",
-          "mechanism": "Named characters, distinctive plot details and sampled outro",
-          "evidence": "The lyrics identify Jane and Blanche, a disabling car incident, childhood-star memorabilia, sinister food trays and an intercepted plea for rescue. Those details converge on Robert Aldrich’s film.",
-          "meaning": "The old star’s hunger for recognition and her sister’s dependence expose the violence hidden inside supposedly loving family care.",
-          "limit": "The song uses the story’s accusation about the car crash; the film’s later revelation complicates who was responsible. Do not treat the accusation as the final truth.",
+          "mechanism": "Named characters and plot details · outro dialogue by Bette Davis and Joan Crawford",
+          "evidence": "Jane and Blanche, the car incident, a childhood-star doll, sinister food trays and an intercepted rescue note identify Robert Aldrich’s film. The outro transcription also matches the sisters’ breakfast-and-telephone exchange, crediting Davis and Crawford.",
+          "meaning": "Care becomes confinement: food, help and contact with the outside world depend on Jane. Her hunger for recognition deepens the violence inside the sisters’ home.",
+          "limit": "The film’s later revelation complicates the car-crash accusation. The outro match relies on a published transcription; it is not an artist explanation of the song’s intent.",
           "sources": [
             "sc2",
-            "afiJane"
-          ]
-        },
-        {
-          "id": "jane-dialogue",
-          "title": "The breakfast-and-telephone exchange",
-          "year": "1962",
-          "kind": "film",
-          "confidence": "direct",
-          "mechanism": "Outro sample · Bette Davis and Joan Crawford",
-          "evidence": "The outro transcription credits Davis and Crawford. Blanche asks about the missing meal while Jane makes hunger into a punishment.",
-          "meaning": "A familiar household conversation becomes an example of coercive control. Food, help and access to other people all depend on Jane.",
-          "limit": "The sample identification relies on the cited dialogue transcription. This is a direct source match, not a public statement explaining sewerperson’s intention.",
-          "sources": [
             "janeTranscript",
             "afiJane"
           ]
@@ -839,7 +831,7 @@ window.ARCHIVE = {
           "text": "The ordinary idea of sorting people into compartments turns grotesquely literal. The ending’s substitute companions leave the narrator more isolated."
         }
       ],
-      "sampleNote": "The age-like number in the lyrics has no verified explanation. Listener speculation does not establish autobiography or identify a real killer. No specific film sample was identified."
+      "sampleNote": "In the artist’s lyric text, 26 counts the narrator’s friends killed. A listener’s suggestion that it also refers to the artist’s age remains unconfirmed. No specific film sample or real-life killer has been identified."
     },
     {
       "id": "technoanimism",
@@ -1001,7 +993,7 @@ window.ARCHIVE = {
           "confidence": "strong",
           "mechanism": "Likely paired allusion · a valet and a lethal hat",
           "anchor": "Razer brimmed hat",
-          "evidence": "The opening pairs a valet with this hat. EON’s official profile identifies Oddjob as Goldfinger’s manservant and chauffeur whose steel-rimmed hat is a lethal weapon.",
+          "evidence": "The lyrics pair a valet with a razor-brimmed hat. EON’s official profile identifies Oddjob as Goldfinger’s manservant and chauffeur whose steel-rimmed hat is a lethal weapon.",
           "meaning": "The conjunction of service role and dangerous headwear is more specific than the hat alone. A courteous exterior conceals the capacity for violence.",
           "limit": "Oddjob is not named and no artist confirmation was found. Peaky Blinders offers a competing hat association, but does not explain the valet detail as closely.",
           "sources": [
@@ -1063,13 +1055,14 @@ window.ARCHIVE = {
           "kind": "games",
           "confidence": "strong",
           "mechanism": "Likely title and bioterror imagery · Capcom",
-          "evidence": "Uroboros is the exact name of Resident Evil 5’s engineered viral weapon. The lyrics cluster viral alteration, injection, treatment and a project with worldwide implications.",
+          "evidence": "Uroboros is the exact name of Resident Evil 5’s engineered viral weapon. The song combines viral alteration, injection and a worldwide project. Capcom’s character files connect Uroboros to genetic engineering and Wesker’s plan for a new world.",
           "meaning": "Borrowed bioterror vocabulary makes bodily transformation a struggle over power and control rather than an individual medical event.",
           "limit": "The persecuted researcher and suppressed cure do not precisely reproduce Wesker’s story. This is a strong connection, not confirmed first-person narration or a verified game-audio sample.",
           "sources": [
             "sc13",
             "capcom",
-            "wesker"
+            "wesker",
+            "excella"
           ]
         },
         {
@@ -1187,4 +1180,3 @@ window.ARCHIVE = {
     }
   ]
 };
-

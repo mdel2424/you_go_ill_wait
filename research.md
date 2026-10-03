@@ -2,7 +2,7 @@
 
 An independent companion to **sewerperson — you go, ill wait**. Research checked **October 3, 2026**.
 
-The released album contains 14 songs and dates to December 20, 2024. Displayed sequence, times and credits come from [Qobuz](https://www.qobuz.com/us-en/album/you-go-ill-wait-sewerperson/lbo2ss5glpbxc); release metadata is cross-checked with [Apple Music](https://music.apple.com/us/album/you-go-ill-wait/1782999342). The SoundCloud lead singles precede the album: house of moss on December 6 and pigeon hole on December 13.
+The released album contains 14 songs and dates to December 20, 2024. Displayed sequence, times and credits come from [Qobuz](https://www.qobuz.com/us-en/album/you-go-ill-wait-sewerperson/lbo2ss5glpbxc); release metadata is cross-checked with [Apple Music](https://music.apple.com/us/album/you-go-ill-wait/1782999342). The artist’s SoundCloud uploads preceded the album: [house of moss](https://soundcloud.com/sewerperson/house-of-moss-tenseofaugust) on December 5 and [pigeon hole](https://soundcloud.com/sewerperson/pigeon-hole-yunnygoldz) on December 12, 2024 (UTC upload timestamps). These are upload dates, not assertions about the singles’ release dates on every platform.
 
 ## Evidence and scope
 
@@ -21,7 +21,7 @@ Full lyrics are not reproduced. Tiny anchors, paraphrases and critical analysis 
 | # | Song | Direct textual or transcribed reference | Strong inference |
 | --- | --- | --- | --- |
 | 01 | house of moss | You Aren’t Paying Enough Attention to Moss | — |
-| 02 | baby jane | What Ever Happened to Baby Jane?; The breakfast-and-telephone exchange | — |
+| 02 | baby jane | What Ever Happened to Baby Jane? (story and outro) | — |
 | 03 | what if | Psycho | — |
 | 04 | dead_meat | No specific external work securely identified | — |
 | 05 | angel wings | Death Note Relight 2: L’s Successors | The Steadfast Tin Soldier |
@@ -45,12 +45,25 @@ Full lyrics are not reproduced. Tiny anchors, paraphrases and critical analysis 
 - **bugs:** the sad-clown phrase may recall the Miracles, but it is also a common expression. The well alone does not establish The Ring. The artist's comfort wording should replace an aggregator's coffin error.
 - **man of scrap:** Tetsuo and RoboCop illuminate different aspects of reconstruction, but distinctive film identifiers are absent. Gaming terminology does not identify a specific game.
 - **studio interlude:** a fan video includes an extra bridge absent from the artist's posted text. Its source is unresolved.
-- **pigeon hole:** an age-like number has no verified explanation. Do not infer autobiographical violence or a real killer.
+- **pigeon hole:** the artist’s text counts 26 friends killed by the fictional narrator. A comment linking this to the artist’s age is speculation. No autobiographical violence or real killer is established.
 - **technoanimism:** scholarship explains the title concept; it does not prove the artist read a particular paper or intended one religious doctrine.
 - **a doormans plight:** the Band connection is a sung interpolation. The evidence does not establish a sample of the original music recording.
 - **dixon steele:** pairing a valet with a lethal hat favors Goldfinger's Oddjob. Peaky Blinders remains a competing hat association. The main noir source, In a Lonely Place, differs from Hughes's novel.
 - **uroboros:** Capcom's weapon name and bioterror imagery form a strong connection, but the suppressed-cure narrative is not a precise Wesker retelling. A listener quoting Wesker does not verify a game-audio sample.
 - **outback outro:** the monster's explicit personification of shame is the strongest textual reading. Its long occupancy and Australian-sounding title do not identify The Babadook.
+
+## Final research pass
+
+The October 3 follow-up revisited the artist’s album page and lyric descriptions, indexed confirmation searches, unresolved sample leads and Capcom’s original character files.
+
+- **pigeon hole:** corrected the earlier “age-like number” description. In the [artist’s own text](https://soundcloud.com/sewerperson/pigeon-hole-yunnygoldz), 26 is a count of friends killed; the age connection comes from a listener comment.
+- **uroboros:** added [Capcom’s Excella character file](https://game.capcom.com/residentevil/en/exfile-2-11.html), which ties the project to genetic engineering and a new-world plan. This adds original-work evidence to the already strong game connection. It does not establish an exact plot retelling or artist intent. The page’s indexed text was accessible; direct automated retrieval returned 403.
+- **baby jane:** combined the film and its breakfast-dialogue outro into one reference, preserving both forms of evidence.
+- **Upload chronology:** distinguished the December 5 and 12 UTC SoundCloud timestamps from platform release dates.
+- **Unresolved musical sample:** a [release-day listener comment on man of scrap](https://soundcloud.com/sewerperson/man-of-scrap-eric-godlow) names an apparent guitar-sample lead. Searches did not establish an identifiable source recording or a producer/artist confirmation, so it has not been promoted to a reference.
+- **Artist confirmation:** no new attributable track-inspiration statement was found. The [album description](https://soundcloud.com/sewerperson/sets/you-go-ill-wait) still supplies only the artist’s brief winter note.
+
+The webpage now puts direct and highly likely matches first, themes second, and unconfirmed comparisons in a separate collapsed section. Evidence limits and citations remain available beside every claim.
 
 ## Cross-album readings
 
@@ -95,7 +108,7 @@ Sources below have different roles: artist text, original work, official context
 - [bugs — artist-posted lyrics](https://soundcloud.com/sewerperson/bugs-yunny-goldz) — Primary version says comfort, correcting an aggregator's misleading coffin transcription.
 - [man of scrap — artist-posted lyrics](https://soundcloud.com/sewerperson/man-of-scrap-eric-godlow) — Primary text for surgery, machinery, returning memories and gaming vocabulary.
 - [studio interlude — artist-posted lyrics](https://soundcloud.com/sewerperson/studio-interlude-skellington) — Primary lyric text. A fan video contains an extra passage absent here.
-- [pigeon hole — artist-posted lyrics](https://soundcloud.com/sewerperson/pigeon-hole-yunnygoldz) — Primary lyric text; visible listener interpretations are not artist confirmation.
+- [pigeon hole — artist-posted lyrics](https://soundcloud.com/sewerperson/pigeon-hole-yunnygoldz) — The text identifies 26 as a count of friends killed; an age-based interpretation in the comments is speculation.
 - [technoanimism — artist-posted lyrics](https://soundcloud.com/sewerperson/technoanimism-tiedforsilver) — Primary text for oil, seams, replacement and restored sensation.
 - [a doormans plight — artist-posted lyrics](https://soundcloud.com/sewerperson/a-doormans-plight-yunnygoldz) — Primary text and the sung bridge that interpolates The Weight.
 - [dixon_steele — artist-posted lyric preview](https://m.soundcloud.com/sewerperson/dixon_steele-eric-godlow) — Accessible primary preview includes the weaponized hat; full desktop text was inaccessible.
@@ -143,7 +156,8 @@ Sources below have different roles: artist text, original work, official context
 
 - [James Bond 007 / EON — Oddjob](https://www.007.com/focus-week-oddjob/) — Official character profile documents the manservant and chauffeur role and weaponized steel-rimmed hat.
 
+- [Capcom — Excella Gionne / the Uroboros project](https://game.capcom.com/residentevil/en/exfile-2-11.html) — Official character file connects genetic engineering, the Uroboros project and Wesker’s new-world plan. Verified through the indexed page text; direct automated access returned 403.
+
 ## Updating a claim
 
 The site's research data lives in data.js. Each reference has its own confidence, mechanism, evidence, interpretation, limit and source IDs. If an attributable artist statement becomes available, add its exact URL and attribution as a separate source before upgrading an intent claim. Correct transcription from the artist's text first; do not silently overwrite unresolved differences.
-
