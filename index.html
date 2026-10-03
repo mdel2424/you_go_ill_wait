@@ -3,118 +3,110 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101817">
-  <meta name="description" content="An independent, sourced field guide to the films, stories, samples and strange worlds inside sewerperson’s you go, ill wait. Explore all 14 songs.">
-  <title>you go, ill wait — the house of references</title>
+  <meta name="theme-color" content="#202735">
+  <meta name="description" content="A tiny fansite for the films, stories and strange things inside sewerperson’s you go, ill wait. Explore all 14 songs.">
+  <title>you go, i’ll wait :: a little house on the web</title>
   <link rel="stylesheet" href="./styles.css">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101817'/%3E%3Cpath d='M4 16 16 5 28 16v13H4Z' fill='%23566f63'/%3E%3Cpath d='M13 19h6v10h-6Z' fill='%23e4bc83'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6h10v8H3V6ZM5 4h6v2H5V4ZM7 2h2v2H7V2Z' fill='%23718c59'/%3E%3Cpath d='M7 10h2v4H7v-4Z' fill='%23e2cf75'/%3E%3C/svg%3E">
   <script src="./data.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#archive">Skip to the track files</a>
-  <canvas id="weather" aria-hidden="true"></canvas>
-  <div class="site-shell">
+  <a class="skip-link" href="#archive">skip to the songs</a>
+  <canvas id="weather" aria-hidden="true" hidden></canvas>
+
+  <div class="site-shell" id="home">
+    <div class="window-title"><span aria-hidden="true">⌂</span><span>the house of references</span><span class="title-status">a light is on.</span></div>
+
     <header class="site-header">
-      <a class="wordmark" href="#home" aria-label="The house of references, home"><span class="pixel-house" aria-hidden="true">⌂</span><span>THE HOUSE<br><b>OF REFERENCES</b></span></a>
+      <div class="welcome">
+        <div class="welcome-copy">
+          <p class="site-kicker">a sewerperson fan site / est. 2026</p>
+          <h1>you go, i’ll wait<span class="title-star" aria-hidden="true"> *</span></h1>
+          <p>14 songs. a few ghosts. too many open tabs.</p>
+          <p class="welcome-note">a little guide to the films, stories &amp; strange things inside the record. click a song. see what’s hiding.</p>
+        </div>
+        <a class="album-cover" href="https://soundcloud.com/sewerperson/sets/you-go-ill-wait" target="_blank" rel="noopener noreferrer">
+          <img src="https://i.scdn.co/image/ab67616d0000b2735620b16fcf87db3728cdcbd0" width="90" height="90" alt="Album cover: bare branches and a rooftop beneath a grainy winter sky.">
+          <span>[ listen ]</span>
+        </a>
+      </div>
       <nav aria-label="Main navigation">
-        <a href="#archive">track files</a>
-        <a href="#connections">connecting threads</a>
-        <button id="notebook-open" class="nav-button">notebook <span id="pin-count">00</span></button>
-        <a href="#notes">field notes</a>
+        <a href="#archive">songs</a><span aria-hidden="true">/</span>
+        <a href="#connections">rabbit holes</a><span aria-hidden="true">/</span>
+        <button id="notebook-open" class="link-button">notebook [<span id="pin-count">00</span>]</button><span aria-hidden="true">/</span>
+        <a href="#notes">about</a>
       </nav>
-      <button id="weather-toggle" class="weather-toggle" aria-pressed="true"><span aria-hidden="true">✳</span> snow: on</button>
     </header>
+
     <main>
-      <section class="hero" id="home" aria-labelledby="album-title">
-        <div class="hero-landscape" aria-hidden="true">
-          <svg viewBox="0 0 1400 560" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id="night" x2="0" y2="1"><stop stop-color="#26393b"/><stop offset="1" stop-color="#101716"/></linearGradient>
-              <radialGradient id="moon"><stop stop-color="#c4cfbc" stop-opacity=".33"/><stop offset="1" stop-color="#c4cfbc" stop-opacity="0"/></radialGradient>
-              <filter id="grain"><feTurbulence baseFrequency=".72" numOctaves="3" seed="17" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".09"/></feComponentTransfer><feBlend in="SourceGraphic" mode="soft-light"/></filter>
-            </defs>
-            <g filter="url(#grain)">
-              <path fill="url(#night)" d="M0 0h1400v560H0z"/>
-              <circle cx="920" cy="123" r="200" fill="url(#moon)"/>
-              <circle cx="920" cy="123" r="22" fill="#bcc7b4" opacity=".22"/>
-              <path d="M0 370 90 326 176 370v-70l90-44 84 57v37l80-32 70 18 80-43 89 74 80-48 103 19 70-101 106-14 114 104 114-28 90 24 126-13 24 40v280H0Z" fill="#172322"/>
-              <path d="M0 465V396h118v-35l89-62 83 62v51h106v-67h40v-35h9v35h35v55h78v-22l101-52 80 52v59h141V283l35-16 53-89 100 7 87 81 39 32v147h140v-73l90-32 91 32v81h134v180H0Z" fill="#0d1514"/>
-              <path d="m864 270 93-81 105 87-77-18Z" fill="#536a63" opacity=".36"/>
-              <path d="M891 333h28v37h-28zM956 321h33v49h-33zM1018 333h27v37h-27zM941 411h50v95h-50z" fill="#bc9361" opacity=".48"/>
-              <path d="M899 337h12v29h-12zM962 326h21v39h-21zM1024 338h15v27h-15z" fill="#d9bd88" opacity=".45"/>
-              <path d="M96 394h16v22H96zM246 373h13v20h-13zM614 382h18v28h-18zM1310 398h15v26h-15z" fill="#9ba994" opacity=".18"/>
-              <g fill="none" stroke="#070e0e" stroke-width="4"><path d="M-50 162q690 117 1510-31M-50 193q600 153 1510-13"/><path d="M135 562 151 284 133 240 138 126M147 310 90 263 70 191M115 285 80 297 44 254M149 265 205 220 241 157M193 230 185 173 199 127M141 224 174 177M204 220 275 225 312 203M1191 560l-16-198 40-88 25-140M1179 410l-68-97-14-108M1120 326l-66-25-35-46M1211 282l80-32 27-67M1240 233l-4-76M1108 303l-19-58-46-31"/></g>
-              <path d="M0 517q230-19 450 1t433-4 517 7v39H0Z" fill="#72847a" opacity=".21"/>
-            </g>
-          </svg>
+      <div class="doorstep">
+        <span class="little-house" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="2" width="1" height="1" fill="#626e7a"/><rect x="8" y="2" width="1" height="1" fill="#626e7a"/><rect x="6" y="3" width="1" height="1" fill="#626e7a"/><rect x="7" y="3" width="1" height="1" fill="#626e7a"/><rect x="8" y="3" width="1" height="1" fill="#626e7a"/><rect x="9" y="3" width="1" height="1" fill="#626e7a"/><rect x="5" y="4" width="1" height="1" fill="#626e7a"/><rect x="6" y="4" width="1" height="1" fill="#626e7a"/><rect x="7" y="4" width="1" height="1" fill="#c7ced0"/><rect x="8" y="4" width="1" height="1" fill="#c7ced0"/><rect x="9" y="4" width="1" height="1" fill="#626e7a"/><rect x="10" y="4" width="1" height="1" fill="#626e7a"/><rect x="4" y="5" width="1" height="1" fill="#626e7a"/><rect x="5" y="5" width="1" height="1" fill="#626e7a"/><rect x="6" y="5" width="1" height="1" fill="#c7ced0"/><rect x="7" y="5" width="1" height="1" fill="#c7ced0"/><rect x="8" y="5" width="1" height="1" fill="#c7ced0"/><rect x="9" y="5" width="1" height="1" fill="#c7ced0"/><rect x="10" y="5" width="1" height="1" fill="#626e7a"/><rect x="11" y="5" width="1" height="1" fill="#626e7a"/><rect x="3" y="6" width="1" height="1" fill="#626e7a"/><rect x="4" y="6" width="1" height="1" fill="#626e7a"/><rect x="5" y="6" width="1" height="1" fill="#c7ced0"/><rect x="6" y="6" width="1" height="1" fill="#c7ced0"/><rect x="7" y="6" width="1" height="1" fill="#c7ced0"/><rect x="8" y="6" width="1" height="1" fill="#c7ced0"/><rect x="9" y="6" width="1" height="1" fill="#c7ced0"/><rect x="10" y="6" width="1" height="1" fill="#c7ced0"/><rect x="11" y="6" width="1" height="1" fill="#626e7a"/><rect x="12" y="6" width="1" height="1" fill="#626e7a"/><rect x="4" y="7" width="1" height="1" fill="#626e7a"/><rect x="5" y="7" width="1" height="1" fill="#718c59"/><rect x="6" y="7" width="1" height="1" fill="#718c59"/><rect x="7" y="7" width="1" height="1" fill="#e2cf75"/><rect x="8" y="7" width="1" height="1" fill="#c7ced0"/><rect x="9" y="7" width="1" height="1" fill="#e2cf75"/><rect x="10" y="7" width="1" height="1" fill="#718c59"/><rect x="11" y="7" width="1" height="1" fill="#626e7a"/><rect x="4" y="8" width="1" height="1" fill="#626e7a"/><rect x="5" y="8" width="1" height="1" fill="#c7ced0"/><rect x="6" y="8" width="1" height="1" fill="#c7ced0"/><rect x="7" y="8" width="1" height="1" fill="#c7ced0"/><rect x="8" y="8" width="1" height="1" fill="#e2cf75"/><rect x="9" y="8" width="1" height="1" fill="#c7ced0"/><rect x="10" y="8" width="1" height="1" fill="#c7ced0"/><rect x="11" y="8" width="1" height="1" fill="#626e7a"/><rect x="4" y="9" width="1" height="1" fill="#626e7a"/><rect x="5" y="9" width="1" height="1" fill="#718c59"/><rect x="6" y="9" width="1" height="1" fill="#c7ced0"/><rect x="7" y="9" width="1" height="1" fill="#c7ced0"/><rect x="8" y="9" width="1" height="1" fill="#e2cf75"/><rect x="9" y="9" width="1" height="1" fill="#c7ced0"/><rect x="10" y="9" width="1" height="1" fill="#c7ced0"/><rect x="11" y="9" width="1" height="1" fill="#626e7a"/><rect x="4" y="10" width="1" height="1" fill="#626e7a"/><rect x="5" y="10" width="1" height="1" fill="#c7ced0"/><rect x="6" y="10" width="1" height="1" fill="#c7ced0"/><rect x="7" y="10" width="1" height="1" fill="#303b4e"/><rect x="8" y="10" width="1" height="1" fill="#303b4e"/><rect x="9" y="10" width="1" height="1" fill="#c7ced0"/><rect x="10" y="10" width="1" height="1" fill="#718c59"/><rect x="11" y="10" width="1" height="1" fill="#626e7a"/><rect x="4" y="11" width="1" height="1" fill="#626e7a"/><rect x="5" y="11" width="1" height="1" fill="#718c59"/><rect x="6" y="11" width="1" height="1" fill="#c7ced0"/><rect x="7" y="11" width="1" height="1" fill="#303b4e"/><rect x="8" y="11" width="1" height="1" fill="#303b4e"/><rect x="9" y="11" width="1" height="1" fill="#c7ced0"/><rect x="10" y="11" width="1" height="1" fill="#c7ced0"/><rect x="11" y="11" width="1" height="1" fill="#626e7a"/><rect x="4" y="12" width="1" height="1" fill="#626e7a"/><rect x="5" y="12" width="1" height="1" fill="#626e7a"/><rect x="6" y="12" width="1" height="1" fill="#626e7a"/><rect x="7" y="12" width="1" height="1" fill="#626e7a"/><rect x="8" y="12" width="1" height="1" fill="#626e7a"/><rect x="9" y="12" width="1" height="1" fill="#626e7a"/><rect x="10" y="12" width="1" height="1" fill="#626e7a"/><rect x="11" y="12" width="1" height="1" fill="#626e7a"/><rect x="5" y="13" width="1" height="1" fill="#718c59"/><rect x="6" y="13" width="1" height="1" fill="#718c59"/><rect x="7" y="13" width="1" height="1" fill="#718c59"/><rect x="8" y="13" width="1" height="1" fill="#718c59"/><rect x="9" y="13" width="1" height="1" fill="#718c59"/><rect x="10" y="13" width="1" height="1" fill="#718c59"/></svg></span>
+        <p>you’re at the front door.<br><span>please wipe your feet.</span></p>
+        <button class="link-button wander-link" id="wander"><span class="moth" aria-hidden="true">ʚïɞ</span> follow the moth →</button>
+      </div>
+
+      <section class="archive" id="archive" aria-labelledby="archive-heading">
+        <div class="section-heading">
+          <h2 id="archive-heading">the song files</h2>
+          <div class="visit-meter"><span id="visited-count">00</span><b> / 14</b><small> doors opened</small></div>
         </div>
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="status-light"></span> AN INDEPENDENT SEWERPERSON COMPANION</p>
-          <h1 id="album-title">you go,<br><em>i’ll wait.</em></h1>
-          <p class="hero-intro">There’s a whole world hiding in this record.<br>Old films. Strange stories. Things that won’t let go.</p>
-          <div class="hero-actions">
-            <a class="button button-light" href="#archive">Enter the archive <span aria-hidden="true">↗</span></a>
-            <button class="button button-ghost" id="wander">take a wrong turn <span aria-hidden="true">⤨</span></button>
-          </div>
-          <p class="hero-meta">20 DEC 2024 <span>✦</span> 14 TRACKS <span>✦</span> LEAVE A LIGHT ON</p>
-        </div>
-        <aside class="album-polaroid">
-          <span class="paper-tape" aria-hidden="true"></span>
-          <img src="https://i.scdn.co/image/ab67616d0000b2735620b16fcf87db3728cdcbd0" width="300" height="300" alt="The album cover: bare branches, wires and a roof beneath a grainy winter sky." fetchpriority="high">
-          <p>“the cold creeps in .”</p>
-          <a href="https://soundcloud.com/sewerperson/sets/you-go-ill-wait" target="_blank" rel="noopener noreferrer">from sewerperson’s album note ↗</a>
-        </aside>
-        <div class="hero-bottom"><span>↳ you are outside the house</span><span>SCROLL TO FIND A WAY IN ↓</span></div>
-      </section>
-      <div class="ticker" aria-label="Archive introduction"><div><span>WELCOME, NIGHT WANDERER</span><span>✦</span><span>SAMPLES ARE BREADCRUMBS</span><span>✦</span><span>FOLLOW A CLUE. CHECK ITS SOURCE.</span><span>✦</span><span>BEST VIEWED WITH THE LIGHTS LOW</span></div></div>
-      <section class="featured-leads" aria-label="Three places to start">
-        <p class="tiny-label">A FEW LIGHTS<br>STILL BURNING ↘</p>
-        <button data-open="baby-jane"><span class="lead-icon" aria-hidden="true">◉</span><span><small>02 / THE UPSTAIRS ROOM</small><b>A doll. A sister. A locked door.</b></span><span class="lead-arrow">↗</span></button>
-        <button data-open="dixon-steele"><span class="lead-icon" aria-hidden="true">▧</span><span><small>12 / THE SCREENING ROOM</small><b>A love story with a smoking gun.</b></span><span class="lead-arrow">↗</span></button>
-        <button data-open="angel-wings"><span class="lead-icon" aria-hidden="true">♧</span><span><small>05 / THE TOY SHELF</small><b>Some monsters look like people.</b></span><span class="lead-arrow">↗</span></button>
-      </section>
-      <section class="archive section-wrap" id="archive" aria-labelledby="archive-heading">
-        <div class="section-heading"><div><p class="eyebrow">01 / THE TRACK FILES</p><h2 id="archive-heading">Every song is a door.</h2><p>Pick a room. Follow its references. See what comes back with you.</p></div><div class="visit-meter"><span id="visited-count">00</span><b>/ 14</b><small>ROOMS EXPLORED</small><div><i id="visit-fill"></i></div></div></div>
         <div class="archive-toolbar">
-          <div class="view-controls" aria-label="Display style"><button class="active" id="grid-view" aria-pressed="true">▦ files</button><button id="house-view" aria-pressed="false">⌂ the house</button></div>
-          <label class="search-field"><span class="sr-only">Search songs, works, clues and themes</span><span aria-hidden="true">⌕</span><input id="archive-search" type="search" placeholder="find a song, film, feeling…" autocomplete="off"><kbd>/</kbd></label>
+          <div class="view-controls" aria-label="Display style"><button id="grid-view" class="active" aria-pressed="true">list</button><button id="house-view" aria-pressed="false">little house</button></div>
+          <label class="search-field"><span>find:</span><input id="archive-search" type="search" placeholder="a song, film, feeling…" autocomplete="off"><kbd>/</kbd></label>
         </div>
         <div class="filter-bar">
           <div class="category-filters" aria-label="Filter the archive">
-            <button data-filter="all" class="active" aria-pressed="true">all rooms</button>
-            <button data-filter="cinema" aria-pressed="false">film & television</button>
+            <button data-filter="all" class="active" aria-pressed="true">all</button>
+            <button data-filter="cinema" aria-pressed="false">screen</button>
             <button data-filter="other" aria-pressed="false">other worlds</button>
-            <button data-filter="direct" aria-pressed="false">direct references</button>
+            <button data-filter="direct" aria-pressed="false">direct</button>
             <button data-filter="open" aria-pressed="false">open leads</button>
           </div>
-          <span id="result-count" aria-live="polite">14 FILES FOUND</span>
+          <span id="result-count" aria-live="polite">14 files</span>
         </div>
-        <div class="house-note" id="house-note" hidden><span aria-hidden="true">✦</span> An imaginary house built from the album’s motifs. Every lit window opens a song.</div>
+        <p class="house-note" id="house-note" hidden>every little window opens a song.</p>
         <div id="track-grid" class="track-grid"></div>
-        <div class="empty-state" id="empty-state" hidden><span aria-hidden="true">⌕</span><h3>No lights down this street.</h3><p>Try another title, theme, or reference.</p><button class="button button-ghost" id="reset-search">Show every room</button></div>
-        <p class="archive-footnote"><span class="mini-dot"></span> DIRECT = IDENTIFIABLE WORDS OR SAMPLE <span class="mini-dot amber"></span> LIKELY = MULTIPLE MATCHING CLUES <span class="mini-dot gray"></span> OPEN = A COMPARISON TO INVESTIGATE</p>
+        <div class="empty-state" id="empty-state" hidden><p>nothing down this street.</p><button class="link-button" id="reset-search">show all the songs</button></div>
+        <p class="archive-footnote">★ direct match &nbsp; ◇ likely &nbsp; ? open lead &nbsp; · themes<br><span>click a file for the clues, sources &amp; uncertainties.</span></p>
       </section>
-      <section class="connections section-wrap" id="connections" aria-labelledby="connections-heading">
-        <div class="section-heading"><div><p class="eyebrow">02 / CONNECTING THREADS</p><h2 id="connections-heading">The walls talk to each other.</h2><p>Follow a feeling through the record. These routes are critical readings.</p></div><span class="small-stamp">HANDLE WITH FEELING</span></div>
+
+      <section class="connections" id="connections" aria-labelledby="connections-heading">
+        <div class="section-heading"><h2 id="connections-heading">rabbit holes</h2><span class="section-aside">pull a thread ↓</span></div>
         <div id="thread-grid" class="thread-grid"></div>
       </section>
-      <section class="evidence-section section-wrap" id="notes" aria-labelledby="notes-heading">
-        <div class="notes-intro"><p class="eyebrow">03 / FIELD NOTES</p><h2 id="notes-heading">A clue is only as good<br>as its evidence.</h2><p>This is a fan-built reading room, with sources you can follow. Some doors open onto an unmistakable film scene. Others open onto a question.</p><button class="text-button" id="sources-open">Open the source cabinet ↗</button><a class="text-button" href="./research.md" target="_blank">Read the research ledger ↗</a></div>
-        <div class="evidence-guide">
-          <details open><summary><span class="mini-dot"></span> Direct reference <span>01</span></summary><p>A named work or character, a distinctive quotation, or transcribed sample dialogue matched to its source. Sample identification is based on cited transcripts; it is separate from an artist explaining his intent.</p></details>
-          <details><summary><span class="mini-dot amber"></span> Highly likely <span>02</span></summary><p>Several specific details line up with a work. The connection is persuasive, but no attributable artist confirmation was found.</p></details>
-          <details><summary><span class="mini-dot gray"></span> Open lead / thematic reading <span>03</span></summary><p>A useful comparison, motif, or genre connection. It stays visibly separate from established references. A similar title or mood alone does not prove an influence.</p></details>
-          <details><summary><span class="mini-dot artist"></span> From the artist <span>04</span></summary><p>The verified public album note is “the cold creeps in .” Searches of accessible official uploads, descriptions, social results and community leads did not locate an attributable public statement confirming individual inspirations. Private Discord comments and expired stories are outside this audit.</p></details>
-          <p class="audit-date">RESEARCH CHECKED 03 OCT 2026 · FILM PLOT SPOILERS LIVE INSIDE THE FILES.</p>
+
+      <details class="about-folder" id="notes">
+        <summary>small print &amp; field notes</summary>
+        <div class="about-content">
+          <p>This is an independent fan project. The rooms and routes are our way of reading the record. Film spoilers live inside the files.</p>
+          <div class="evidence-guide">
+            <details><summary>★ direct reference</summary><p>A named work or character, distinctive wording, or transcribed sample dialogue matched to its source. Samples were identified through cited transcripts; the audio was not independently auditioned.</p></details>
+            <details><summary>◇ highly likely</summary><p>Several specific details line up. The connection is persuasive, but an artist confirmation has not been found.</p></details>
+            <details><summary>? open lead / thematic reading</summary><p>A comparison or reading to investigate. A shared title or mood alone does not establish an influence.</p></details>
+            <details><summary>from the artist</summary><p>The official album note is “the cold creeps in .” Accessible official uploads, descriptions, social results and community leads did not yield an attributable public statement confirming individual inspirations. Private Discord comments and expired stories remain outside this audit.</p></details>
+          </div>
+          <p><a href="./research.md" target="_blank">read the complete research ledger ↗</a></p>
+          <p class="audit-date">last research check: 03 oct 2026</p>
         </div>
-      </section>
+      </details>
     </main>
-    <footer class="site-footer"><div><a class="footer-name" href="#home">you go, i’ll wait.</a><p>an album by sewerperson / a house made of clues</p></div><div class="footer-badges"><span>HANDMADE HTML</span><span>NO PLACE LIKE /HOME</span><button id="secret-door" aria-label="Look beneath the doormat">✦</button></div><p class="credits">Independent fan project. Music and album artwork belong to their respective rights holders.<br>No full lyrics or audio are reproduced. Notebook entries stay in your browser.</p></footer>
+
+    <footer class="site-footer">
+      <div class="footer-links"><button id="sources-open" class="link-button">source cabinet</button><span aria-hidden="true">/</span><button id="weather-toggle" class="link-button" aria-pressed="false"><span aria-hidden="true">*</span> snow: off</button></div>
+      <div class="room-ring" aria-label="The room ring"><button class="link-button" data-open="house-of-moss">← front door</button><span>[ the room ring ]</span><button class="link-button" data-open="outback-outro">back door →</button></div>
+      <div class="footer-bottom">
+        <div class="web-badges" aria-label="Fansite badges"><span><b>moss</b> inside</span><span>best at<br><b>midnight</b></span></div>
+        <button id="secret-door" class="link-button" aria-label="Look beneath the doormat">check under the doormat</button>
+      </div>
+      <p class="credits">music &amp; album art belong to their creators. notes stay in your browser.<br>made for wandering. leave a light on.</p>
+    </footer>
   </div>
+
   <dialog id="dossier" class="dossier-dialog" aria-labelledby="dossier-title"><div id="dossier-content"></div></dialog>
   <dialog id="cabinet" class="cabinet-dialog" aria-labelledby="cabinet-title"><div id="cabinet-content"></div></dialog>
   <div id="toast" role="status" class="toast"></div>
-  <noscript><div class="noscript-note">Turn on JavaScript to explore the track files. The <a href="./research.md">complete research ledger</a> is also available as plain text.</div></noscript>
+  <noscript><p class="noscript-note">JavaScript opens the song files. You can also <a href="./research.md">read the research here</a>.</p></noscript>
 </body>
 </html>
+
